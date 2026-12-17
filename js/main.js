@@ -298,8 +298,8 @@ const fetchRepos = async () => {
     if (!response.ok) throw new Error(`요청 실패 (상태 코드: ${response.status})`);
     // 답장을 자바스크립트가 읽을 수 있는 모양(JSON)으로 바꿔
     const data = await response.json();
-    // 남의 저장소를 복사(fork)한 건 빼고 내 것만 남겨
-    const myRepos = data.filter((repo) => !repo.fork);
+    // 남의 저장소를 복사(fork)한 것과 파일이 하나도 없는 빈 저장소(size가 0)는 빼고 내 것만 남겨
+    const myRepos = data.filter((repo) => !repo.fork && repo.size > 0);
     // 하나도 없으면 '빈 상태', 있으면 '성공 상태'로
     setProjectState(myRepos.length === 0 ? { status: 'empty', repos: [] } : { status: 'success', repos: myRepos });
   // catch = 실패하면 여기로 와
