@@ -5,8 +5,8 @@
 
 ## 배포 URL
 
-- 사이트: https://jangbang37.github.io/(저장소 이름)/ ← 배포 후 채우기
-- 저장소: https://github.com/jangbang37/(저장소 이름) ← 저장소 만든 뒤 채우기
+- 사이트: https://jangbang37.github.io/M1-portfolio/
+- 저장소: https://github.com/jangbang37/M1-portfolio
 
 ## 사용 기술
 
