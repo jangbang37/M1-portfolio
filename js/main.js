@@ -14,6 +14,8 @@ const REVEAL_THRESHOLD = 0.2;
 const THEME_KEY = 'theme';
 // 웹페이지에서 숨길 저장소 이름 목록 (jangbang372446 = 파일이 없는 빈 저장소)
 const HIDDEN_REPOS = ['jangbang372446'];
+// 문의 폼을 진짜 이메일로 보내 주는 Formspree 폼 아이디 (비어 있으면 보내지 않고 성공 메시지만 보여 줘)
+const FORMSPREE_ID = '';
 
 // ===== 1. 화면 요소 찾아 두기 (querySelector = "이거 찾아 줘") =====
 // html 태그 (다크 모드 표시를 여기에 붙여)
@@ -417,8 +419,8 @@ fields.forEach((field) => {
 // forEach 끝
 });
 
-// 폼을 제출(submit)하면
-contactForm.addEventListener('submit', (event) => {
+// 폼을 제출(submit)하면 (async = 메시지를 보내고 답을 기다려야 해서)
+contactForm.addEventListener('submit', async (event) => {
   // 기본 동작(페이지 새로고침)을 막아
   event.preventDefault();
   // 모든 칸을 검사(map)해서, 전부 통과했는지(every) 확인
@@ -431,11 +433,61 @@ contactForm.addEventListener('submit', (event) => {
     return;
   // if 끝
   }
-  // 모두 통과! 입력 칸에서 이름 꺼내기
-  const name = document.querySelector('#name').value.trim();
-  // 성공 메시지 보여 주기
-  successMessage.textContent = `${name}님, 메시지가 잘 전송되었습니다! 감사합니다 😊`;
-  // 입력 칸 비우기
-  contactForm.reset();
+  // 모두 통과! 입력 칸 세 개의 값을 꺼내 상자(객체)로 묶어
+  const formData = {
+    // 이름
+    name: document.querySelector('#name').value.trim(),
+    // 이메일
+    email: document.querySelector('#email').value.trim(),
+    // 메시지
+    message: document.querySelector('#message').value.trim(),
+  // 상자 끝
+  };
+
+  // Formspree 주소가 아직 없으면 보내지 않고 성공 메시지만 보여 줘 (연습용)
+  if (!FORMSPREE_ID) {
+    // 성공 메시지
+    successMessage.textContent = `${formData.name}님, 메시지가 잘 전송되었습니다! 감사합니다 😊`;
+    // 입력 칸 비우기
+    contactForm.reset();
+    // 함수 끝내기
+    return;
+  // if 끝
+  }
+
+  // 보내기 버튼 찾기
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  // 두 번 누르지 못하게 버튼 잠그기
+  submitBtn.disabled = true;
+  // 상태 표시: 보내는 중
+  successMessage.textContent = '보내는 중...';
+  // try = 일단 보내 봐
+  try {
+    // Formspree에 메시지를 택배처럼 보내 (method: 'POST' = "이거 받아 줘")
+    const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      // 보내기 방식
+      method: 'POST',
+      // 내용이 JSON 모양이고, 답도 JSON으로 달라고 알려 줘
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      // 상자를 JSON 글자로 바꿔서 실어 보내
+      body: JSON.stringify(formData),
+    // fetch 설정 끝
+    });
+    // 실패 답장이면 catch로 보내
+    if (!response.ok) throw new Error(`전송 실패 (상태 코드: ${response.status})`);
+    // 성공 메시지
+    successMessage.textContent = `${formData.name}님, 메시지가 잘 전송되었습니다! 감사합니다 😊`;
+    // 입력 칸 비우기
+    contactForm.reset();
+  // catch = 실패하면 여기로 와
+  } catch (error) {
+    // 실패 메시지 보여 주기
+    successMessage.textContent = `메시지를 보내지 못했어요. 잠시 후 다시 시도해 주세요. (${error.message})`;
+  // finally = 성공이든 실패든 마지막에 꼭 해
+  } finally {
+    // 버튼 다시 풀기
+    submitBtn.disabled = false;
+  // try 끝
+  }
 // submit 끝
 });
