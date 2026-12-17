@@ -1,0 +1,1089 @@
+/* 이 파일은 웹페이지의 "옷"이야. 색, 크기, 위치를 정해. */
+/* 모바일 퍼스트: 먼저 휴대폰용으로 쓰고, 화면이 커지면 덧붙여 바꿔. */
+
+/* ===== 1. CSS 변수: 자주 쓰는 값에 이름표 붙이기 ===== */
+/* :root = 문서 전체. 여기 만든 변수는 어디서든 쓸 수 있어 */
+:root {
+  /* 배경색 (밝은 모드) */
+  --color-bg: #ffffff;
+  /* 조금 다른 배경색 (카드, 섹션 구분용) */
+  --color-bg-alt: #f4f6fb;
+  /* 기본 글자색 */
+  --color-text: #1f2937;
+  /* 흐린 글자색 (설명글용) */
+  --color-text-muted: #6b7280;
+  /* 대표 색 (버튼, 강조) */
+  --color-primary: #4f46e5;
+  /* 대표 색을 조금 진하게 (마우스 올렸을 때) */
+  --color-primary-dark: #4338ca;
+  /* 테두리 색 */
+  --color-border: #e5e7eb;
+  /* 에러 글자색 (빨강) */
+  --color-error: #dc2626;
+  /* 성공 글자색 (초록) */
+  --color-success: #16a34a;
+  /* 스크롤했을 때 메뉴 배경색 */
+  --color-header-scrolled: rgba(255, 255, 255, 0.95);
+  /* 카드 그림자 */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+  /* 마우스 올렸을 때 더 진한 그림자 */
+  --shadow-card-hover: 0 10px 24px rgba(0, 0, 0, 0.15);
+  /* 기본 글꼴 (컴퓨터에 있는 글꼴을 순서대로 시도) */
+  --font-main: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 작은 간격 */
+  --space-sm: 0.5rem;
+  /* 보통 간격 */
+  --space-md: 1rem;
+  /* 큰 간격 */
+  --space-lg: 2rem;
+  /* 아주 큰 간격 (섹션 위아래) */
+  --space-xl: 4rem;
+  /* 모서리 둥글기 */
+  --radius: 12px;
+  /* 움직임 속도 (부드럽게 바뀌는 시간) */
+  --transition: 0.3s ease;
+  /* 머리(header) 높이 */
+  --header-height: 64px;
+/* :root 끝 */
+}
+
+/* ===== 2. 다크 모드 변수: html에 data-theme="dark"가 붙으면 색만 바꿔 ===== */
+[data-theme="dark"] {
+  /* 어두운 배경 */
+  --color-bg: #111827;
+  /* 조금 밝은 어두운 배경 */
+  --color-bg-alt: #1f2937;
+  /* 밝은 글자 */
+  --color-text: #f3f4f6;
+  /* 흐린 밝은 글자 */
+  --color-text-muted: #9ca3af;
+  /* 어두운 화면에서 잘 보이는 대표 색 */
+  --color-primary: #818cf8;
+  /* 마우스 올렸을 때 색 */
+  --color-primary-dark: #6366f1;
+  /* 어두운 테두리 */
+  --color-border: #374151;
+  /* 밝은 빨강 (어두운 배경에서 잘 보이게) */
+  --color-error: #f87171;
+  /* 밝은 초록 */
+  --color-success: #4ade80;
+  /* 스크롤했을 때 어두운 메뉴 배경 */
+  --color-header-scrolled: rgba(17, 24, 39, 0.95);
+  /* 어두운 화면용 그림자 */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.4);
+  /* 어두운 화면용 진한 그림자 */
+  --shadow-card-hover: 0 10px 24px rgba(0, 0, 0, 0.6);
+/* 다크 모드 끝 */
+}
+
+/* ===== 3. 기본 설정 ===== */
+/* 모든 요소의 크기 계산을 "테두리까지 포함"으로 맞춰 (계산이 쉬워져) */
+*,
+*::before,
+*::after {
+  /* 크기 계산 방식 */
+  box-sizing: border-box;
+  /* 브라우저가 멋대로 넣는 바깥 여백 없애기 */
+  margin: 0;
+  /* 브라우저가 멋대로 넣는 안쪽 여백 없애기 */
+  padding: 0;
+/* 기본 설정 끝 */
+}
+
+/* html 전체 설정 */
+html {
+  /* 링크로 이동할 때 "슝" 대신 부드럽게 스크롤 */
+  scroll-behavior: smooth;
+/* html 끝 */
+}
+
+/* 화면 본문 설정 */
+body {
+  /* 위에서 만든 글꼴 쓰기 */
+  font-family: var(--font-main);
+  /* 배경색 */
+  background-color: var(--color-bg);
+  /* 글자색 */
+  color: var(--color-text);
+  /* 줄 간격 (글자 크기의 1.6배) */
+  line-height: 1.6;
+  /* 다크 모드 바뀔 때 색이 부드럽게 바뀌게 */
+  transition: background-color var(--transition), color var(--transition);
+/* body 끝 */
+}
+
+/* 링크 기본 모양 */
+a {
+  /* 밑줄 없애기 */
+  text-decoration: none;
+  /* 글자색은 부모를 따라가기 */
+  color: inherit;
+/* a 끝 */
+}
+
+/* 목록 앞 점(•) 없애기 */
+ul {
+  /* 점 없애기 */
+  list-style: none;
+/* ul 끝 */
+}
+
+/* 이미지가 상자보다 커지지 않게 */
+img {
+  /* 최대 폭 = 부모 폭 */
+  max-width: 100%;
+  /* 이미지 아래 생기는 작은 틈 없애기 */
+  display: block;
+/* img 끝 */
+}
+
+/* 버튼 공통 */
+button {
+  /* 버튼도 같은 글꼴 */
+  font-family: inherit;
+  /* 마우스를 올리면 손가락 모양 */
+  cursor: pointer;
+/* button 끝 */
+}
+
+/* 내용을 가운데에 모아 주는 상자 */
+.container {
+  /* 너무 넓어지지 않게 최대 폭 */
+  max-width: 1100px;
+  /* 양옆 자동 여백 = 가운데 정렬 */
+  margin: 0 auto;
+  /* 양옆 안쪽 여백 */
+  padding: 0 var(--space-md);
+/* container 끝 */
+}
+
+/* ===== 4. 버튼 ===== */
+/* 버튼 공통 모양 */
+.btn {
+  /* 한 줄 안에서 상자처럼 */
+  display: inline-block;
+  /* 안쪽 여백 (위아래, 양옆) */
+  padding: 0.75rem 1.5rem;
+  /* 둥근 모서리 */
+  border-radius: var(--radius);
+  /* 굵은 글씨 */
+  font-weight: 600;
+  /* 기본 테두리 (색은 아래에서 정해) */
+  border: 2px solid var(--color-primary);
+  /* 글자 크기 */
+  font-size: 1rem;
+  /* 바뀔 때 부드럽게 (transition) */
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+/* btn 끝 */
+}
+
+/* 꽉 찬 색 버튼 */
+.btn-primary {
+  /* 배경 = 대표 색 */
+  background-color: var(--color-primary);
+  /* 글자 = 흰색 */
+  color: #ffffff;
+/* btn-primary 끝 */
+}
+
+/* 꽉 찬 버튼에 마우스를 올리면 (hover) */
+.btn-primary:hover {
+  /* 조금 진한 색으로 */
+  background-color: var(--color-primary-dark);
+  /* 살짝 위로 뜨기 */
+  transform: translateY(-2px);
+/* hover 끝 */
+}
+
+/* 테두리만 있는 버튼 */
+.btn-outline {
+  /* 배경 투명 */
+  background-color: transparent;
+  /* 글자 = 대표 색 */
+  color: var(--color-primary);
+/* btn-outline 끝 */
+}
+
+/* 테두리 버튼에 마우스를 올리면 */
+.btn-outline:hover {
+  /* 배경을 대표 색으로 채우기 */
+  background-color: var(--color-primary);
+  /* 글자는 흰색 */
+  color: #ffffff;
+  /* 살짝 위로 뜨기 */
+  transform: translateY(-2px);
+/* hover 끝 */
+}
+
+/* ===== 5. 머리(header) + 메뉴(nav) ===== */
+/* 머리 부분 */
+.header {
+  /* 스크롤해도 화면 위에 붙어 있게 */
+  position: fixed;
+  /* 맨 위에 */
+  top: 0;
+  /* 왼쪽 끝부터 */
+  left: 0;
+  /* 화면 폭 가득 */
+  width: 100%;
+  /* 높이 */
+  height: var(--header-height);
+  /* 다른 것보다 위에 보이게 (층 번호) */
+  z-index: 100;
+  /* 처음엔 투명 배경 */
+  background-color: transparent;
+  /* 배경색, 그림자가 부드럽게 바뀌게 */
+  transition: background-color var(--transition), box-shadow var(--transition);
+/* header 끝 */
+}
+
+/* 스크롤 60px 넘으면 JS가 붙이는 클래스 → 배경색 변경 */
+.header.scrolled {
+  /* 반투명 배경 */
+  background-color: var(--color-header-scrolled);
+  /* 아래쪽 그림자 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+/* scrolled 끝 */
+}
+
+/* 메뉴 줄: Flexbox로 가로 배치 (로고 왼쪽, 메뉴 오른쪽) */
+.nav {
+  /* Flexbox 켜기 = 한 줄로 나란히 */
+  display: flex;
+  /* 양 끝으로 벌리기 (로고 ↔ 버튼) */
+  justify-content: space-between;
+  /* 세로 가운데 맞추기 */
+  align-items: center;
+  /* 머리 높이만큼 */
+  height: 100%;
+/* nav 끝 */
+}
+
+/* 로고 글자 */
+.nav-logo {
+  /* 크게 */
+  font-size: 1.5rem;
+  /* 아주 굵게 */
+  font-weight: 800;
+  /* 대표 색 */
+  color: var(--color-primary);
+/* nav-logo 끝 */
+}
+
+/* 메뉴 목록 (휴대폰 기본: 숨겨 둠) */
+.nav-menu {
+  /* 화면에 고정 */
+  position: fixed;
+  /* 머리 바로 아래 */
+  top: var(--header-height);
+  /* 왼쪽 끝 */
+  left: 0;
+  /* 화면 폭 가득 */
+  width: 100%;
+  /* 배경색 */
+  background-color: var(--color-bg);
+  /* 세로로 쌓기 위해 Flexbox */
+  display: flex;
+  /* 위에서 아래로 */
+  flex-direction: column;
+  /* 가운데 정렬 */
+  align-items: center;
+  /* 메뉴 사이 간격 */
+  gap: var(--space-md);
+  /* 안쪽 여백 */
+  padding: var(--space-lg) 0;
+  /* 그림자 */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  /* 위로 밀어 올려 숨기기 */
+  transform: translateY(-150%);
+  /* 숨김/보임이 부드럽게 */
+  transition: transform var(--transition);
+/* nav-menu 끝 */
+}
+
+/* 햄버거를 누르면 JS가 붙이는 active → 메뉴가 내려와 보여 */
+.nav-menu.active {
+  /* 제자리로 */
+  transform: translateY(0);
+/* active 끝 */
+}
+
+/* 메뉴 글자 */
+.nav-link {
+  /* 굵게 */
+  font-weight: 500;
+  /* 색이 부드럽게 바뀌게 */
+  transition: color var(--transition);
+/* nav-link 끝 */
+}
+
+/* 메뉴 글자에 마우스를 올리면 */
+.nav-link:hover {
+  /* 대표 색 */
+  color: var(--color-primary);
+/* hover 끝 */
+}
+
+/* 오른쪽 버튼 묶음 */
+.nav-actions {
+  /* 나란히 */
+  display: flex;
+  /* 세로 가운데 */
+  align-items: center;
+  /* 사이 간격 */
+  gap: var(--space-sm);
+/* nav-actions 끝 */
+}
+
+/* 다크 모드 버튼 */
+.theme-toggle {
+  /* 배경 없음 */
+  background: none;
+  /* 테두리 */
+  border: 1px solid var(--color-border);
+  /* 동그랗게 */
+  border-radius: 50%;
+  /* 너비 */
+  width: 40px;
+  /* 높이 */
+  height: 40px;
+  /* 아이콘 크기 */
+  font-size: 1.1rem;
+  /* 살짝 커지는 효과를 부드럽게 */
+  transition: transform var(--transition);
+/* theme-toggle 끝 */
+}
+
+/* 다크 모드 버튼에 마우스를 올리면 */
+.theme-toggle:hover {
+  /* 살짝 돌기 */
+  transform: rotate(20deg);
+/* hover 끝 */
+}
+
+/* 햄버거 버튼 (휴대폰에서 보임) */
+.hamburger {
+  /* 세로로 줄 3개 쌓기 */
+  display: flex;
+  /* 위에서 아래로 */
+  flex-direction: column;
+  /* 줄 사이 간격 */
+  gap: 5px;
+  /* 배경 없음 */
+  background: none;
+  /* 테두리 없음 */
+  border: none;
+  /* 누르기 쉽게 안쪽 여백 */
+  padding: var(--space-sm);
+/* hamburger 끝 */
+}
+
+/* 햄버거 줄 하나 */
+.hamburger-line {
+  /* 상자처럼 */
+  display: block;
+  /* 길이 */
+  width: 24px;
+  /* 두께 */
+  height: 3px;
+  /* 글자색과 같은 색 */
+  background-color: var(--color-text);
+  /* 끝을 둥글게 */
+  border-radius: 2px;
+  /* X 모양으로 바뀔 때 부드럽게 */
+  transition: transform var(--transition), opacity var(--transition);
+/* hamburger-line 끝 */
+}
+
+/* 메뉴가 열리면 첫째 줄을 기울여 X의 한 획으로 */
+.hamburger.active .hamburger-line:nth-child(1) {
+  /* 아래로 내리고 45도 돌리기 */
+  transform: translateY(8px) rotate(45deg);
+/* 끝 */
+}
+
+/* 메뉴가 열리면 둘째 줄은 사라지기 */
+.hamburger.active .hamburger-line:nth-child(2) {
+  /* 투명하게 */
+  opacity: 0;
+/* 끝 */
+}
+
+/* 메뉴가 열리면 셋째 줄을 반대로 기울여 X 완성 */
+.hamburger.active .hamburger-line:nth-child(3) {
+  /* 위로 올리고 -45도 돌리기 */
+  transform: translateY(-8px) rotate(-45deg);
+/* 끝 */
+}
+
+/* ===== 6. Hero (첫 화면) ===== */
+.hero {
+  /* 화면 높이 가득 */
+  min-height: 100vh;
+  /* 내용 가운데 놓기 위해 Flexbox */
+  display: flex;
+  /* 세로 가운데 */
+  align-items: center;
+  /* 위에서 아래로 부드럽게 색이 바뀌는 배경 */
+  background: linear-gradient(135deg, var(--color-bg-alt), var(--color-bg));
+  /* 머리에 가려지지 않게 위 여백 */
+  padding-top: var(--header-height);
+/* hero 끝 */
+}
+
+/* Hero 안쪽 글 */
+.hero-content {
+  /* 글자 가운데 정렬 */
+  text-align: center;
+/* hero-content 끝 */
+}
+
+/* 작은 인사말 */
+.hero-greeting {
+  /* 크기 */
+  font-size: 1.25rem;
+  /* 흐린 색 */
+  color: var(--color-text-muted);
+/* hero-greeting 끝 */
+}
+
+/* 큰 제목 */
+.hero-title {
+  /* 휴대폰에서 크기 */
+  font-size: 2rem;
+  /* 아래 여백 */
+  margin: var(--space-sm) 0;
+/* hero-title 끝 */
+}
+
+/* 이름 강조 */
+.highlight {
+  /* 대표 색 */
+  color: var(--color-primary);
+/* highlight 끝 */
+}
+
+/* 한 줄 소개 */
+.hero-subtitle {
+  /* 흐린 색 */
+  color: var(--color-text-muted);
+  /* 아래 여백 */
+  margin-bottom: var(--space-lg);
+/* hero-subtitle 끝 */
+}
+
+/* Hero 버튼 묶음 */
+.hero-buttons {
+  /* 나란히 */
+  display: flex;
+  /* 가운데 */
+  justify-content: center;
+  /* 화면이 좁으면 다음 줄로 */
+  flex-wrap: wrap;
+  /* 사이 간격 */
+  gap: var(--space-md);
+/* hero-buttons 끝 */
+}
+
+/* ===== 7. 섹션 공통 ===== */
+.section {
+  /* 위아래 큰 여백 */
+  padding: var(--space-xl) 0;
+  /* 메뉴로 이동했을 때 제목이 머리에 가려지지 않게 */
+  scroll-margin-top: var(--header-height);
+/* section 끝 */
+}
+
+/* 짝수 번째 섹션은 배경을 살짝 다르게 (구분이 잘 되게) */
+.section:nth-of-type(even) {
+  /* 다른 배경색 */
+  background-color: var(--color-bg-alt);
+/* 끝 */
+}
+
+/* 섹션 제목 */
+.section-title {
+  /* 크기 */
+  font-size: 1.75rem;
+  /* 가운데 */
+  text-align: center;
+  /* 아래 여백 */
+  margin-bottom: var(--space-lg);
+/* section-title 끝 */
+}
+
+/* ===== 8. 스크롤 애니메이션 ===== */
+/* 처음엔 투명하고 조금 아래에 있어 */
+.reveal {
+  /* 투명 */
+  opacity: 0;
+  /* 30px 아래 */
+  transform: translateY(30px);
+  /* 나타날 때 부드럽게 */
+  transition: opacity 0.6s ease, transform 0.6s ease;
+/* reveal 끝 */
+}
+
+/* 화면에 들어오면 JS가 visible을 붙여 → 스르륵 나타나 */
+.reveal.visible {
+  /* 또렷하게 */
+  opacity: 1;
+  /* 제자리 */
+  transform: translateY(0);
+/* visible 끝 */
+}
+
+/* ===== 9. About ===== */
+.about-content {
+  /* Flexbox */
+  display: flex;
+  /* 휴대폰: 위아래로 쌓기 */
+  flex-direction: column;
+  /* 가운데 */
+  align-items: center;
+  /* 사이 간격 */
+  gap: var(--space-lg);
+/* about-content 끝 */
+}
+
+/* 프로필 사진 */
+.about-img {
+  /* 폭 */
+  width: 220px;
+  /* 높이 */
+  height: 220px;
+  /* 동그랗게 */
+  border-radius: 50%;
+  /* 사진을 찌그러뜨리지 않고 채우기 */
+  object-fit: cover;
+  /* 그림자 */
+  box-shadow: var(--shadow-card);
+/* about-img 끝 */
+}
+
+/* 소개 글 */
+.about-text p {
+  /* 문단 사이 여백 */
+  margin-bottom: var(--space-md);
+/* 끝 */
+}
+
+/* ===== 10. Skills ===== */
+.skills-list {
+  /* 나란히 */
+  display: flex;
+  /* 넘치면 다음 줄 */
+  flex-wrap: wrap;
+  /* 가운데 */
+  justify-content: center;
+  /* 사이 간격 */
+  gap: var(--space-md);
+/* skills-list 끝 */
+}
+
+/* 기술 칸 하나 */
+.skill-item {
+  /* 안쪽 여백 */
+  padding: var(--space-sm) var(--space-md);
+  /* 배경 */
+  background-color: var(--color-bg);
+  /* 테두리 */
+  border: 1px solid var(--color-border);
+  /* 알약 모양 */
+  border-radius: 999px;
+  /* 그림자 */
+  box-shadow: var(--shadow-card);
+  /* 뜨는 효과를 부드럽게 */
+  transition: transform var(--transition);
+/* skill-item 끝 */
+}
+
+/* 기술 칸에 마우스를 올리면 */
+.skill-item:hover {
+  /* 살짝 위로 */
+  transform: translateY(-3px);
+/* hover 끝 */
+}
+
+/* ===== 11. Projects ===== */
+/* 필터 버튼 묶음 */
+.filter-buttons {
+  /* 나란히 */
+  display: flex;
+  /* 넘치면 다음 줄 */
+  flex-wrap: wrap;
+  /* 가운데 */
+  justify-content: center;
+  /* 사이 간격 */
+  gap: var(--space-sm);
+  /* 아래 여백 */
+  margin-bottom: var(--space-lg);
+/* filter-buttons 끝 */
+}
+
+/* 필터 버튼 하나 */
+.filter-btn {
+  /* 안쪽 여백 */
+  padding: 0.4rem 1rem;
+  /* 테두리 */
+  border: 1px solid var(--color-primary);
+  /* 알약 모양 */
+  border-radius: 999px;
+  /* 배경 없음 */
+  background: transparent;
+  /* 대표 색 글자 */
+  color: var(--color-primary);
+  /* 부드럽게 */
+  transition: background-color var(--transition), color var(--transition);
+/* filter-btn 끝 */
+}
+
+/* 선택된 필터 버튼 또는 마우스를 올렸을 때 */
+.filter-btn.active,
+.filter-btn:hover {
+  /* 배경 채우기 */
+  background-color: var(--color-primary);
+  /* 흰 글자 */
+  color: #ffffff;
+/* 끝 */
+}
+
+/* 카드 격자: Grid 사용 */
+.projects-grid {
+  /* Grid 켜기 = 바둑판 배치 */
+  display: grid;
+  /* auto-fit + minmax: 칸 폭이 최소 260px, 남는 공간은 나눠 가져. 화면 폭에 따라 칸 수가 자동으로 바뀜 */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  /* 칸 사이 간격 */
+  gap: var(--space-lg);
+/* projects-grid 끝 */
+}
+
+/* 프로젝트 카드 하나 */
+.project-card {
+  /* 배경 */
+  background-color: var(--color-bg);
+  /* 테두리 */
+  border: 1px solid var(--color-border);
+  /* 둥근 모서리 */
+  border-radius: var(--radius);
+  /* 안쪽 여백 */
+  padding: var(--space-lg);
+  /* 그림자 (box-shadow) */
+  box-shadow: var(--shadow-card);
+  /* 세로로 쌓기 */
+  display: flex;
+  /* 위에서 아래로 */
+  flex-direction: column;
+  /* 사이 간격 */
+  gap: var(--space-sm);
+  /* 뜨는 효과 + 그림자 변화를 부드럽게 (transition) */
+  transition: transform var(--transition), box-shadow var(--transition);
+/* project-card 끝 */
+}
+
+/* 카드에 마우스를 올리면 (hover) */
+.project-card:hover {
+  /* 위로 뜨기 */
+  transform: translateY(-6px);
+  /* 더 진한 그림자 */
+  box-shadow: var(--shadow-card-hover);
+/* hover 끝 */
+}
+
+/* 카드 제목 */
+.project-card h3 {
+  /* 대표 색 */
+  color: var(--color-primary);
+  /* 긴 이름도 줄바꿈 */
+  word-break: break-all;
+/* 끝 */
+}
+
+/* 카드 설명 */
+.project-desc {
+  /* 흐린 색 */
+  color: var(--color-text-muted);
+  /* 남는 공간 차지 (아래 정보가 바닥에 붙게) */
+  flex-grow: 1;
+/* 끝 */
+}
+
+/* 카드 아래 정보 줄 (언어, 별) */
+.project-meta {
+  /* 나란히 */
+  display: flex;
+  /* 사이 간격 */
+  gap: var(--space-md);
+  /* 작은 글씨 */
+  font-size: 0.9rem;
+  /* 흐린 색 */
+  color: var(--color-text-muted);
+/* 끝 */
+}
+
+/* 카드 링크 */
+.project-link {
+  /* 대표 색 */
+  color: var(--color-primary);
+  /* 굵게 */
+  font-weight: 600;
+/* 끝 */
+}
+
+/* 로딩/에러/빈 상태 안내 상자 */
+.status-box {
+  /* Grid 칸 전체를 차지 (가로 끝까지) */
+  grid-column: 1 / -1;
+  /* 가운데 정렬 */
+  text-align: center;
+  /* 안쪽 여백 */
+  padding: var(--space-xl) var(--space-md);
+  /* 흐린 색 */
+  color: var(--color-text-muted);
+/* 끝 */
+}
+
+/* 에러 상태일 때 글자색 */
+.status-box.error {
+  /* 빨강 */
+  color: var(--color-error);
+/* 끝 */
+}
+
+/* 에러 상자 안 재시도 버튼 */
+.status-box .btn {
+  /* 위 여백 */
+  margin-top: var(--space-md);
+/* 끝 */
+}
+
+/* 로딩 스피너 (빙글빙글 도는 동그라미) */
+.spinner {
+  /* 폭 */
+  width: 40px;
+  /* 높이 */
+  height: 40px;
+  /* 회색 테두리 */
+  border: 4px solid var(--color-border);
+  /* 위쪽만 대표 색 → 돌면 빙글빙글 보여 */
+  border-top-color: var(--color-primary);
+  /* 동그랗게 */
+  border-radius: 50%;
+  /* 가운데 + 아래 여백 */
+  margin: 0 auto var(--space-md);
+  /* spin 움직임을 1초마다 계속 */
+  animation: spin 1s linear infinite;
+/* 끝 */
+}
+
+/* spin 움직임 정의: 0도에서 360도까지 돌기 */
+@keyframes spin {
+  /* 끝 상태: 한 바퀴 */
+  to {
+    /* 360도 회전 */
+    transform: rotate(360deg);
+  /* to 끝 */
+  }
+/* keyframes 끝 */
+}
+
+/* ===== 12. Contact 폼 ===== */
+.contact-form {
+  /* 너무 넓지 않게 */
+  max-width: 600px;
+  /* 가운데 */
+  margin: 0 auto;
+  /* 배경 */
+  background-color: var(--color-bg);
+  /* 안쪽 여백 */
+  padding: var(--space-lg);
+  /* 둥근 모서리 */
+  border-radius: var(--radius);
+  /* 그림자 */
+  box-shadow: var(--shadow-card);
+/* 끝 */
+}
+
+/* 입력 칸 묶음 */
+.form-group {
+  /* 아래 여백 */
+  margin-bottom: var(--space-md);
+/* 끝 */
+}
+
+/* 라벨 글자 */
+.form-group label {
+  /* 한 줄 차지 */
+  display: block;
+  /* 굵게 */
+  font-weight: 600;
+  /* 아래 작은 여백 */
+  margin-bottom: 0.25rem;
+/* 끝 */
+}
+
+/* 입력 칸과 여러 줄 입력 칸 */
+.form-group input,
+.form-group textarea {
+  /* 폭 가득 */
+  width: 100%;
+  /* 안쪽 여백 */
+  padding: 0.75rem;
+  /* 테두리 */
+  border: 1px solid var(--color-border);
+  /* 둥근 모서리 */
+  border-radius: 8px;
+  /* 배경 */
+  background-color: var(--color-bg-alt);
+  /* 글자색 */
+  color: var(--color-text);
+  /* 글꼴 */
+  font-family: inherit;
+  /* 글자 크기 */
+  font-size: 1rem;
+  /* 테두리 색 변화를 부드럽게 */
+  transition: border-color var(--transition);
+/* 끝 */
+}
+
+/* 입력 칸을 클릭했을 때 (focus) */
+.form-group input:focus,
+.form-group textarea:focus {
+  /* 기본 파란 테두리 없애고 */
+  outline: none;
+  /* 대표 색 테두리 */
+  border-color: var(--color-primary);
+/* 끝 */
+}
+
+/* 잘못 입력했을 때 JS가 붙이는 invalid → 빨간 테두리 */
+.form-group input.invalid,
+.form-group textarea.invalid {
+  /* 빨간 테두리 */
+  border-color: var(--color-error);
+/* 끝 */
+}
+
+/* 에러 메시지 글자 (입력 칸 바로 아래) */
+.error-message {
+  /* 빨강 */
+  color: var(--color-error);
+  /* 작은 글씨 */
+  font-size: 0.875rem;
+  /* 위 작은 여백 */
+  margin-top: 0.25rem;
+  /* 비어 있어도 높이 유지 (화면이 덜컹거리지 않게) */
+  min-height: 1.2em;
+/* 끝 */
+}
+
+/* 성공 메시지 */
+.success-message {
+  /* 초록 */
+  color: var(--color-success);
+  /* 굵게 */
+  font-weight: 600;
+  /* 위 여백 */
+  margin-top: var(--space-md);
+/* 끝 */
+}
+
+/* ===== 13. Footer ===== */
+.footer {
+  /* 배경 */
+  background-color: var(--color-bg-alt);
+  /* 위아래 여백 */
+  padding: var(--space-lg) 0;
+  /* 위쪽 테두리 */
+  border-top: 1px solid var(--color-border);
+/* 끝 */
+}
+
+/* 꼬리 안쪽 (Flexbox) */
+.footer-content {
+  /* Flexbox */
+  display: flex;
+  /* 휴대폰: 위아래로 */
+  flex-direction: column;
+  /* 가운데 */
+  align-items: center;
+  /* 사이 간격 */
+  gap: var(--space-sm);
+  /* 흐린 색 */
+  color: var(--color-text-muted);
+  /* 작은 글씨 */
+  font-size: 0.9rem;
+/* 끝 */
+}
+
+/* 소셜 링크 목록 */
+.social-links {
+  /* 나란히 */
+  display: flex;
+  /* 사이 간격 */
+  gap: var(--space-md);
+/* 끝 */
+}
+
+/* 소셜 링크에 마우스를 올리면 */
+.social-links a:hover {
+  /* 대표 색 */
+  color: var(--color-primary);
+/* 끝 */
+}
+
+/* ===== 14. 맨 위로 버튼 ===== */
+.scroll-top {
+  /* 화면에 고정 */
+  position: fixed;
+  /* 아래에서 24px */
+  bottom: 24px;
+  /* 오른쪽에서 24px */
+  right: 24px;
+  /* 폭 */
+  width: 48px;
+  /* 높이 */
+  height: 48px;
+  /* 동그랗게 */
+  border-radius: 50%;
+  /* 테두리 없음 */
+  border: none;
+  /* 대표 색 배경 */
+  background-color: var(--color-primary);
+  /* 흰 글자 */
+  color: #ffffff;
+  /* 화살표 크기 */
+  font-size: 1.25rem;
+  /* 그림자 */
+  box-shadow: var(--shadow-card-hover);
+  /* 처음엔 투명 */
+  opacity: 0;
+  /* 처음엔 눌리지 않게 */
+  pointer-events: none;
+  /* 나타날 때 부드럽게 */
+  transition: opacity var(--transition), transform var(--transition);
+  /* 위에 보이게 */
+  z-index: 90;
+/* 끝 */
+}
+
+/* 스크롤 300px 넘으면 JS가 붙이는 show → 보이고 눌림 */
+.scroll-top.show {
+  /* 또렷하게 */
+  opacity: 1;
+  /* 누를 수 있게 */
+  pointer-events: auto;
+/* 끝 */
+}
+
+/* 맨 위로 버튼에 마우스를 올리면 */
+.scroll-top:hover {
+  /* 살짝 위로 */
+  transform: translateY(-3px);
+/* 끝 */
+}
+
+/* ===== 15. 태블릿 (화면 폭 768px 이상) ===== */
+@media (min-width: 768px) {
+  /* 햄버거 버튼 숨기기 */
+  .hamburger {
+    /* 안 보이게 */
+    display: none;
+  /* 끝 */
+  }
+
+  /* 메뉴를 원래대로 가로 한 줄로 */
+  .nav-menu {
+    /* 고정 해제 → 머리 안에 자연스럽게 */
+    position: static;
+    /* 가로 */
+    flex-direction: row;
+    /* 폭 자동 */
+    width: auto;
+    /* 배경 없음 */
+    background-color: transparent;
+    /* 여백 없음 */
+    padding: 0;
+    /* 그림자 없음 */
+    box-shadow: none;
+    /* 숨김 해제 */
+    transform: none;
+    /* 메뉴 사이 간격 */
+    gap: var(--space-lg);
+    /* 오른쪽 버튼과 간격 (로고 반대쪽으로 밀기) */
+    margin-left: auto;
+    /* 오른쪽 여백 */
+    margin-right: var(--space-lg);
+  /* 끝 */
+  }
+
+  /* 제목 더 크게 */
+  .hero-title {
+    /* 크기 */
+    font-size: 2.75rem;
+  /* 끝 */
+  }
+
+  /* About: 사진과 글을 옆으로 나란히 */
+  .about-content {
+    /* 가로 */
+    flex-direction: row;
+  /* 끝 */
+  }
+
+  /* Footer: 양 끝으로 */
+  .footer-content {
+    /* 가로 */
+    flex-direction: row;
+    /* 양 끝 */
+    justify-content: space-between;
+  /* 끝 */
+  }
+/* 태블릿 끝 */
+}
+
+/* ===== 16. 데스크톱 (화면 폭 1024px 이상) ===== */
+@media (min-width: 1024px) {
+  /* 제목 가장 크게 */
+  .hero-title {
+    /* 크기 */
+    font-size: 3.5rem;
+  /* 끝 */
+  }
+
+  /* 섹션 제목 크게 */
+  .section-title {
+    /* 크기 */
+    font-size: 2.25rem;
+  /* 끝 */
+  }
+
+  /* 섹션 위아래 여백 더 넓게 */
+  .section {
+    /* 여백 */
+    padding: 6rem 0;
+  /* 끝 */
+  }
+/* 데스크톱 끝 */
+}
+
+/* ===== 17. 움직임을 줄이고 싶은 사람을 위한 배려 ===== */
+@media (prefers-reduced-motion: reduce) {
+  /* 부드러운 스크롤 끄기 */
+  html {
+    /* 바로 이동 */
+    scroll-behavior: auto;
+  /* 끝 */
+  }
+
+  /* 스크롤 애니메이션 끄기 */
+  .reveal {
+    /* 처음부터 보이게 */
+    opacity: 1;
+    /* 제자리 */
+    transform: none;
+  /* 끝 */
+  }
+/* 끝 */
+}

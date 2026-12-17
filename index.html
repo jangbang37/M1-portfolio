@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- 맨 윗줄 <!DOCTYPE html> = "이 문서는 HTML5야"라고 브라우저에게 알려 줘 (꼭 맨 처음에!) -->
+<!-- 이 파일은 웹페이지의 "뼈대"야. 무엇이 어디에 있는지 정해. -->
+<!-- 이름·소개 글은 제이 페르소나에 맞춘 초안이야. 바꾸고 싶으면 글자만 고치면 돼. -->
+<!-- html 태그 = 웹페이지 전체를 감싸는 상자. lang="ko"는 "한국어 페이지야"라는 뜻 -->
+<html lang="ko">
+<!-- head = 화면에 안 보이는 "설정 정보"를 넣는 곳 -->
+<head>
+  <!-- 한글이 깨지지 않게 글자 방식(UTF-8)을 정해 -->
+  <meta charset="UTF-8">
+  <!-- 휴대폰에서도 화면 폭에 맞게 보이게 해 줘 (반응형의 시작) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 검색엔진에 보여 줄 페이지 설명 -->
+  <meta name="description" content="제이의 포트폴리오 웹사이트">
+  <!-- 브라우저 탭에 보이는 제목 -->
+  <title>제이 | 포트폴리오</title>
+  <!-- 바깥 CSS 파일(웹페이지의 옷)을 연결해 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 바깥 JS 파일(웹페이지의 두뇌)을 연결해. defer = "HTML을 다 읽은 다음에 실행해" -->
+  <script src="js/main.js" defer></script>
+<!-- head 끝 -->
+</head>
+<!-- body = 화면에 실제로 보이는 내용 -->
+<body>
+
+  <!-- header = 페이지 맨 위 머리 부분 (로고 + 메뉴) -->
+  <header class="header" id="header">
+    <!-- nav = 길 안내판(메뉴) 영역 -->
+    <nav class="nav container" aria-label="주요 메뉴">
+      <!-- 로고. 누르면 맨 위(#hero)로 가 -->
+      <a href="#hero" class="nav-logo">Jay.</a>
+
+      <!-- 메뉴 목록. ul = 순서 없는 목록 -->
+      <ul class="nav-menu" id="nav-menu">
+        <!-- li = 목록 한 칸. a = 링크. href="#about"은 id가 about인 곳으로 이동 -->
+        <li><a href="#about" class="nav-link">About</a></li>
+        <!-- Skills 섹션으로 가는 링크 -->
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <!-- Projects 섹션으로 가는 링크 -->
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <!-- Contact 섹션으로 가는 링크 -->
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      <!-- 메뉴 목록 끝 -->
+      </ul>
+
+      <!-- 오른쪽 버튼 묶음 (다크 모드 + 햄버거) -->
+      <div class="nav-actions">
+        <!-- 다크 모드 켜기/끄기 버튼. aria-label = 화면 읽기 프로그램용 이름 -->
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+        <!-- 햄버거 버튼(≡). 휴대폰에서만 보여. aria-expanded = 메뉴가 열렸는지 알려 줌 -->
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <!-- 햄버거의 가로줄 3개 -->
+          <span class="hamburger-line"></span>
+          <!-- 두 번째 줄 -->
+          <span class="hamburger-line"></span>
+          <!-- 세 번째 줄 -->
+          <span class="hamburger-line"></span>
+        <!-- 햄버거 버튼 끝 -->
+        </button>
+      <!-- 버튼 묶음 끝 -->
+      </div>
+    <!-- nav 끝 -->
+    </nav>
+  <!-- header 끝 -->
+  </header>
+
+  <!-- main = 이 페이지의 핵심 내용 -->
+  <main>
+
+    <!-- ===== Hero: 첫인사 화면 ===== -->
+    <section class="hero" id="hero">
+      <!-- 가운데 정렬용 상자 -->
+      <div class="container hero-content">
+        <!-- 작은 인사말 -->
+        <p class="hero-greeting">Hello! 👋</p>
+        <!-- h1 = 페이지에서 가장 큰 제목 (한 페이지에 하나) -->
+        <h1 class="hero-title">안녕하세요, <span class="highlight">제이</span>입니다.</h1>
+        <!-- 한 줄 소개 -->
+        <p class="hero-subtitle">코딩을 처음 배우는 비전공자, AI와 함께 한 걸음씩 성장 중입니다.</p>
+        <!-- CTA 버튼 묶음. CTA = "눌러 보세요!" 하고 행동을 부르는 버튼 -->
+        <div class="hero-buttons">
+          <!-- 프로젝트 보러 가기 버튼 -->
+          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+          <!-- 연락하기 버튼 -->
+          <a href="#contact" class="btn btn-outline">연락하기</a>
+        <!-- 버튼 묶음 끝 -->
+        </div>
+      <!-- 가운데 상자 끝 -->
+      </div>
+    <!-- Hero 끝 -->
+    </section>
+
+    <!-- ===== About: 자기소개 ===== -->
+    <section class="section reveal" id="about">
+      <!-- 가운데 정렬용 상자 -->
+      <div class="container">
+        <!-- h2 = 섹션 제목 -->
+        <h2 class="section-title">About Me</h2>
+        <!-- 사진 + 글을 나란히 놓는 상자 -->
+        <div class="about-content">
+          <!-- 프로필 사진. alt = 그림이 안 보일 때 대신 읽어 주는 설명 (나중에 진짜 사진으로 바꿔도 돼) -->
+          <img src="images/profile.svg" alt="제이의 프로필 사진" class="about-img" width="220" height="220">
+          <!-- 소개 글 묶음 -->
+          <div class="about-text">
+            <!-- 소개 문단 -->
+            <p>안녕하세요, 제이입니다. 전공도 개발과 상관없고, 코드는 이번에 처음 만져 봤어요. 그래도 "모르는 건 쉬운 말로 다시 물어보면 된다"는 마음으로 하나씩 배우고 있습니다.</p>
+          <!-- 소개 글 묶음 끝 -->
+          </div>
+        <!-- 사진+글 상자 끝 -->
+        </div>
+      <!-- 가운데 상자 끝 -->
+      </div>
+    <!-- About 끝 -->
+    </section>
+
+    <!-- ===== Skills: 기술 목록 ===== -->
+    <section class="section reveal" id="skills">
+      <!-- 가운데 정렬용 상자 -->
+      <div class="container">
+        <!-- 섹션 제목 -->
+        <h2 class="section-title">Skills</h2>
+        <!-- 기술 목록 -->
+        <ul class="skills-list">
+          <!-- 기술 한 개 = 칸 하나 -->
+          <li class="skill-item">HTML</li>
+          <!-- CSS 기술 -->
+          <li class="skill-item">CSS</li>
+          <!-- JavaScript 기술 -->
+          <li class="skill-item">JavaScript</li>
+          <!-- Git/GitHub 기술 -->
+          <li class="skill-item">Git &amp; GitHub</li>
+          <!-- VS Code 도구 -->
+          <li class="skill-item">VS Code</li>
+          <!-- AI 활용 -->
+          <li class="skill-item">AI 활용</li>
+        <!-- 기술 목록 끝 -->
+        </ul>
+      <!-- 가운데 상자 끝 -->
+      </div>
+    <!-- Skills 끝 -->
+    </section>
+
+    <!-- ===== Projects: GitHub에서 가져온 저장소 카드 ===== -->
+    <section class="section reveal" id="projects">
+      <!-- 가운데 정렬용 상자 -->
+      <div class="container">
+        <!-- 섹션 제목 -->
+        <h2 class="section-title">Projects</h2>
+        <!-- 언어별 필터 버튼이 들어갈 자리 (JS가 채워 줘) -->
+        <div class="filter-buttons" id="filter-buttons" aria-label="언어별 필터"></div>
+        <!-- 로딩/성공/에러/빈 상태가 그려질 자리. aria-live = 바뀌면 읽어 줘 -->
+        <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+      <!-- 가운데 상자 끝 -->
+      </div>
+    <!-- Projects 끝 -->
+    </section>
+
+    <!-- ===== Contact: 문의 폼 ===== -->
+    <section class="section reveal" id="contact">
+      <!-- 가운데 정렬용 상자 -->
+      <div class="container">
+        <!-- 섹션 제목 -->
+        <h2 class="section-title">Contact</h2>
+        <!-- form = 입력 양식. novalidate = 브라우저 기본 검사 대신 우리가 만든 JS 검사를 쓸게 -->
+        <form class="contact-form" id="contact-form" novalidate>
+          <!-- 이름 칸 묶음 -->
+          <div class="form-group">
+            <!-- label의 for="name"과 input의 id="name"이 짝꿍이야 (for-id 매칭) -->
+            <label for="name">이름</label>
+            <!-- 이름 입력 칸 -->
+            <input type="text" id="name" name="name" placeholder="이름을 입력하세요" autocomplete="name">
+            <!-- 이름 에러 메시지 자리 (처음엔 비어 있음) -->
+            <p class="error-message" id="name-error" aria-live="polite"></p>
+          <!-- 이름 칸 묶음 끝 -->
+          </div>
+          <!-- 이메일 칸 묶음 -->
+          <div class="form-group">
+            <!-- 이메일 라벨 (for="email" ↔ id="email") -->
+            <label for="email">이메일</label>
+            <!-- 이메일 입력 칸 -->
+            <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email">
+            <!-- 이메일 에러 메시지 자리 -->
+            <p class="error-message" id="email-error" aria-live="polite"></p>
+          <!-- 이메일 칸 묶음 끝 -->
+          </div>
+          <!-- 메시지 칸 묶음 -->
+          <div class="form-group">
+            <!-- 메시지 라벨 (for="message" ↔ id="message") -->
+            <label for="message">메시지</label>
+            <!-- textarea = 여러 줄 입력 칸 -->
+            <textarea id="message" name="message" rows="5" placeholder="하고 싶은 말을 적어 주세요"></textarea>
+            <!-- 메시지 에러 메시지 자리 -->
+            <p class="error-message" id="message-error" aria-live="polite"></p>
+          <!-- 메시지 칸 묶음 끝 -->
+          </div>
+          <!-- 보내기 버튼. type="submit" = 누르면 폼 제출 -->
+          <button type="submit" class="btn btn-primary">보내기</button>
+          <!-- 성공 메시지 자리 -->
+          <p class="success-message" id="success-message" aria-live="polite"></p>
+        <!-- 폼 끝 -->
+        </form>
+      <!-- 가운데 상자 끝 -->
+      </div>
+    <!-- Contact 끝 -->
+    </section>
+
+  <!-- main 끝 -->
+  </main>
+
+  <!-- footer = 페이지 맨 아래 꼬리 부분 -->
+  <footer class="footer">
+    <!-- 가운데 정렬 + 가로 배치 상자 -->
+    <div class="container footer-content">
+      <!-- 저작권 표시. 연도는 JS가 올해로 채워 줘 -->
+      <p>&copy; <span id="year">2026</span> 제이. All rights reserved.</p>
+      <!-- 소셜 링크 목록 -->
+      <ul class="social-links">
+        <!-- GitHub 링크. target="_blank" = 새 탭에서 열기 -->
+        <li><a href="https://github.com/jangbang37" target="_blank" rel="noopener noreferrer" id="github-link">GitHub</a></li>
+              <!-- 소셜 링크 끝 -->
+      </ul>
+    <!-- 꼬리 상자 끝 -->
+    </div>
+  <!-- footer 끝 -->
+  </footer>
+
+  <!-- 맨 위로 가기 버튼 (처음엔 숨어 있다가 스크롤하면 나타나) -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
+
+<!-- body 끝 -->
+</body>
+<!-- html 끝 -->
+</html>
