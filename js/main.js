@@ -12,6 +12,8 @@ const HEADER_SCROLL_LIMIT = 60;
 const REVEAL_THRESHOLD = 0.2;
 // 로컬스토리지(브라우저 속 작은 메모장)에 저장할 때 쓰는 이름표
 const THEME_KEY = 'theme';
+// 웹페이지에서 숨길 저장소 이름 목록 (jangbang372446 = 파일이 없는 빈 저장소)
+const HIDDEN_REPOS = ['jangbang372446'];
 
 // ===== 1. 화면 요소 찾아 두기 (querySelector = "이거 찾아 줘") =====
 // html 태그 (다크 모드 표시를 여기에 붙여)
@@ -298,8 +300,8 @@ const fetchRepos = async () => {
     if (!response.ok) throw new Error(`요청 실패 (상태 코드: ${response.status})`);
     // 답장을 자바스크립트가 읽을 수 있는 모양(JSON)으로 바꿔
     const data = await response.json();
-    // 남의 저장소를 복사(fork)한 것과 파일이 하나도 없는 빈 저장소(size가 0)는 빼고 내 것만 남겨
-    const myRepos = data.filter((repo) => !repo.fork && repo.size > 0);
+    // 남의 저장소를 복사(fork)한 것과 숨기기 목록에 있는 저장소는 빼고 내 것만 남겨
+    const myRepos = data.filter((repo) => !repo.fork && !HIDDEN_REPOS.includes(repo.name));
     // 하나도 없으면 '빈 상태', 있으면 '성공 상태'로
     setProjectState(myRepos.length === 0 ? { status: 'empty', repos: [] } : { status: 'success', repos: myRepos });
   // catch = 실패하면 여기로 와
