@@ -15,7 +15,7 @@ const THEME_KEY = 'theme';
 // 웹페이지에서 숨길 저장소 이름 목록 (jangbang372446 = 파일이 없는 빈 저장소)
 const HIDDEN_REPOS = ['jangbang372446'];
 // 문의 폼을 진짜 이메일로 보내 주는 Formspree 폼 아이디 (비어 있으면 보내지 않고 성공 메시지만 보여 줘)
-const FORMSPREE_ID = '';
+const FORMSPREE_ID = 'xqpbljgp';
 
 // ===== 1. 화면 요소 찾아 두기 (querySelector = "이거 찾아 줘") =====
 // html 태그 (다크 모드 표시를 여기에 붙여)
