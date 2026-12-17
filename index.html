@@ -23,9 +23,9 @@
 <!-- body = 화면에 실제로 보이는 내용 -->
 <body>
 
-  <!-- header = 페이지 맨 위 머리 부분 (로고 + 메뉴) -->
+  <!-- header = 페이지 맨 위 머리 부분 (로고 + 메뉴). div 대신 header를 써서 "여기가 머리말"이라고 브라우저·검색엔진·화면 읽기 프로그램에 알려 줘 -->
   <header class="header" id="header">
-    <!-- nav = 길 안내판(메뉴) 영역 -->
+    <!-- nav = 길 안내판(메뉴) 영역. 다른 곳으로 이동하는 링크 묶음이라 nav를 골랐어 -->
     <nav class="nav container" aria-label="주요 메뉴">
       <!-- 로고. 누르면 맨 위(#hero)로 가 -->
       <a href="#hero" class="nav-logo">Jay.</a>
@@ -64,10 +64,11 @@
   <!-- header 끝 -->
   </header>
 
-  <!-- main = 이 페이지의 핵심 내용 -->
+  <!-- main = 이 페이지의 핵심 내용. 핵심은 하나뿐이라 한 번만 써 -->
   <main>
 
     <!-- ===== Hero: 첫인사 화면 ===== -->
+    <!-- section = 제목을 가진 주제별 덩어리. Hero, About, Skills, Projects, Contact를 각각 section으로 나눴어 -->
     <section class="hero" id="hero">
       <!-- 가운데 정렬용 상자 -->
       <div class="container hero-content">
@@ -207,7 +208,7 @@
   <!-- main 끝 -->
   </main>
 
-  <!-- footer = 페이지 맨 아래 꼬리 부분 -->
+  <!-- footer = 페이지 맨 아래 꼬리 부분 (저작권, 소셜 링크 같은 꼬리말) -->
   <footer class="footer">
     <!-- 가운데 정렬 + 가로 배치 상자 -->
     <div class="container footer-content">

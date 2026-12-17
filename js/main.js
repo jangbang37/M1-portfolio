@@ -1,5 +1,9 @@
 // 이 파일은 웹페이지의 "두뇌"야. 누르면 움직이고, 데이터를 가져와.
 // 핵심 흐름: 사용자 행동(이벤트) → 상태(기억) 바꾸기 → 화면 다시 그리기(렌더링)
+// 이벤트는 HTML의 onclick이 아니라 전부 이 파일에서 addEventListener로 연결해. 왜?
+//  - 역할 분리: HTML은 뼈대(구조), JS는 두뇌(동작). onclick을 쓰면 뼈대에 동작 코드가 섞여
+//  - 유지보수: 동작을 고칠 때 이 파일 하나만 보면 돼
+//  - 한 요소에 여러 동작을 붙이거나 뗄 수 있어 (onclick은 하나만 가능)
 
 // ===== 0. 설정값 (여기만 바꾸면 돼) =====
 // 제이의 GitHub 아이디. 이걸로 저장소 목록을 가져와
@@ -77,6 +81,7 @@ const closeMenu = () => {
 };
 
 // 햄버거 버튼을 클릭하면 toggleMenu 실행 (addEventListener = "이 일이 생기면 이걸 해")
+// HTML에 onclick을 안 쓰고 여기서 연결해서, 버튼 모양(HTML)과 동작(JS)이 따로 관리돼
 hamburger.addEventListener('click', toggleMenu);
 
 // ===== 4. 부드러운 스크롤 =====
@@ -133,7 +138,7 @@ const applyTheme = (theme) => {
 // applyTheme 끝
 };
 
-// 처음 시작할 테마를 고르는 함수
+// 처음 시작할 테마를 고르는 함수. 고르는 순서: ① 저장된 값 → ② 컴퓨터 설정 → ③ 라이트
 const getInitialTheme = () => {
   // 메모장(로컬스토리지)에 저장된 테마가 있는지 봐
   const saved = localStorage.getItem(THEME_KEY);
@@ -163,6 +168,7 @@ themeToggle.addEventListener('click', () => {
 });
 
 // ===== 7. 스크롤 애니메이션 (Intersection Observer = "화면에 들어왔는지 지켜보는 관찰자") =====
+// 흐름: 섹션은 처음에 .reveal(투명) → 관찰자가 지켜봄 → 20% 보이면 .visible 붙임 → CSS가 스르륵 → 관찰 끝
 // 관찰자를 만들어
 const observer = new IntersectionObserver((entries) => {
   // 관찰 결과를 하나씩 확인
@@ -204,6 +210,7 @@ const escapeHTML = (text) =>
 const createCard = (repo) => {
   // 구조분해 할당: repo 상자에서 필요한 값만 꺼내 (이름, 설명, 링크, 별, 언어)
   const { name, description, html_url: url, stargazers_count: stars, language } = repo;
+  // article = 카드 하나만 떼어 내도 뜻이 통하는 독립 내용이라 article로 감쌌어
   // 템플릿 리터럴(` `): 글자 안에 ${값}을 끼워 넣어 HTML을 만들어
   return `
     <article class="project-card">
@@ -265,9 +272,9 @@ const renderProjects = () => {
     projectsGrid.innerHTML = '<div class="status-box"><p>표시할 프로젝트가 없습니다.</p></div>';
   // 4) 성공 상태: 카드 목록
   } else {
-    // filter: 'All'이면 전부, 아니면 고른 언어만 남겨
+    // filter: 'All'이면 전부, 아니면 고른 언어만 남겨 (전: 내 저장소 전체 → 후: 고른 언어 저장소만)
     const visibleRepos = repos.filter((repo) => filter === 'All' || (repo.language || '기타') === filter);
-    // map: 저장소 하나하나를 카드 HTML로 바꾸고 join으로 이어 붙여
+    // map: 저장소 하나하나를 카드 HTML로 바꾸고 join으로 이어 붙여 (전: 저장소 데이터 배열 → 후: 카드 HTML 글자 한 덩어리)
     projectsGrid.innerHTML = visibleRepos.map(createCard).join('');
   // if 끝
   }
@@ -278,6 +285,7 @@ const renderProjects = () => {
 };
 
 // 상태를 바꾸고 바로 다시 그리는 함수 (상태 변경 → 렌더링을 한 번에)
+// 역할: "상태가 바뀌면 화면도 꼭 다시 그린다"를 약속하는 함수. 다시 그리는 범위는 Projects 카드와 필터 버튼뿐이야
 const setProjectState = (changes) => {
   // 기존 상태에 바뀐 것만 덮어써 (Object.assign = 상자에 새 값 넣기)
   Object.assign(projectState, changes);
@@ -304,11 +312,11 @@ const fetchRepos = async () => {
     const data = await response.json();
     // 남의 저장소를 복사(fork)한 것과 숨기기 목록에 있는 저장소는 빼고 내 것만 남겨
     const myRepos = data.filter((repo) => !repo.fork && !HIDDEN_REPOS.includes(repo.name));
-    // 하나도 없으면 '빈 상태', 있으면 '성공 상태'로
+    // [성공 분기] 여기까지 왔으면 요청 성공! 하나도 없으면 '빈 상태', 있으면 '성공 상태'로
     setProjectState(myRepos.length === 0 ? { status: 'empty', repos: [] } : { status: 'success', repos: myRepos });
   // catch = 실패하면 여기로 와
   } catch (error) {
-    // 상태를 '에러'로 → 에러 메시지 + 재시도 버튼이 보여
+    // [실패 분기] 상태를 '에러'로 → 에러 메시지 + 재시도 버튼이 보여
     setProjectState({ status: 'error', errorMessage: error.message });
   // try/catch 끝
   }
@@ -316,13 +324,14 @@ const fetchRepos = async () => {
 };
 
 // 프로젝트 영역 안에서 클릭이 생기면 (재시도 버튼은 나중에 생기니까 부모에서 지켜봐)
+// 이벤트 위임: 나중에 JS가 새로 만드는 버튼마다 리스너를 달지 않고, 항상 있는 부모에 한 번만 달아. 다시 그려져도 리스너를 또 달 필요가 없어
 projectsGrid.addEventListener('click', (event) => {
   // 누른 게 재시도 버튼이면 다시 가져와
   if (event.target.id === 'retry-btn') fetchRepos();
 // 클릭 끝
 });
 
-// 필터 버튼 묶음에서 클릭이 생기면 (이벤트)
+// 필터 버튼 묶음에서 클릭이 생기면 (이벤트) → 이것도 이벤트 위임: 필터 버튼들은 JS가 그때그때 새로 그리니까 부모에서 한 번만 지켜봐
 filterButtons.addEventListener('click', (event) => {
   // 누른 곳에서 가장 가까운 필터 버튼을 찾아
   const button = event.target.closest('.filter-btn');
@@ -404,7 +413,7 @@ const validateField = ({ id, check }) => {
 // validateField 끝
 };
 
-// 칸마다 입력(input) 이벤트를 연결 → 고치는 즉시 에러가 사라져
+// 칸마다 입력(input) 이벤트를 연결 → 에러가 난 칸은 글자를 고치는 즉시 다시 검사해서, 맞으면 에러가 바로 사라져
 fields.forEach((field) => {
   // 입력 칸 찾기
   const input = document.querySelector(`#${field.id}`);
