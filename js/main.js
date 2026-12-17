@@ -390,7 +390,7 @@ const fields = [
   // 이름: 비어 있으면 안 돼
   { id: 'name', check: (value) => (value ? '' : '이름을 입력해 주세요.') },
   // 이메일: 비어 있으면 안 되고, 이메일 모양이어야 해
-  { id: 'email', check: (value) => (!value ? '이메일을 입력해 주세요.' : EMAIL_PATTERN.test(value) ? '' : '올바른 이메일 형식이 아닙니다.') },
+  { id: 'email', check: (value) => (!value ? '이메일을 입력해 주세요.' : EMAIL_PATTERN.test(value) ? '' : '이메일을 정확하게 입력해 주세요. (예: name@email.com)') },
   // 메시지: 비어 있으면 안 돼
   { id: 'message', check: (value) => (value ? '' : '메시지를 입력해 주세요.') },
 // 목록 끝
@@ -417,6 +417,8 @@ const validateField = ({ id, check }) => {
 fields.forEach((field) => {
   // 입력 칸 찾기
   const input = document.querySelector(`#${field.id}`);
+  // 칸을 다 쓰고 다른 곳을 누르면(blur = 칸에서 빠져나감) 바로 검사해서, 보내기 전에도 틀린 걸 알려 줘
+  input.addEventListener('blur', () => validateField(field));
   // 글자를 칠 때마다
   input.addEventListener('input', () => {
     // 이미 에러가 떠 있는 칸만 다시 검사 (처음부터 빨간 글씨로 혼내지 않게)
