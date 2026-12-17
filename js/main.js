@@ -421,8 +421,10 @@ fields.forEach((field) => {
   input.addEventListener('blur', () => validateField(field));
   // 글자를 칠 때마다
   input.addEventListener('input', () => {
-    // 이미 에러가 떠 있는 칸만 다시 검사 (처음부터 빨간 글씨로 혼내지 않게)
-    if (input.classList.contains('invalid')) validateField(field);
+    // 공백(스페이스)만 친 경우인지 확인 (글자는 있는데 앞뒤 공백을 빼면 아무것도 없음)
+    const onlySpaces = input.value.length > 0 && input.value.trim() === '';
+    // 이미 에러가 떠 있는 칸이거나 공백만 친 칸이면 바로 다시 검사 (그 외에는 처음부터 빨간 글씨로 혼내지 않게)
+    if (input.classList.contains('invalid') || onlySpaces) validateField(field);
     // 새로 입력하면 이전 성공 메시지는 지워
     successMessage.textContent = '';
   // input 끝
