@@ -472,6 +472,44 @@ button {
 /* hero-subtitle 끝 */
 }
 
+/* 타이핑 효과: 글자 끝에 깜빡이는 막대 커서 */
+.hero-subtitle.typing::after {
+  /* 세로 막대 글자 */
+  content: "|";
+  /* 글자와 살짝 띄우기 */
+  margin-left: 2px;
+  /* 대표 색 */
+  color: var(--color-primary);
+  /* blink 움직임을 0.8초마다 반복 */
+  animation: blink 0.8s step-end infinite;
+/* 끝 */
+}
+
+/* 다 치고 나면(done) 커서 숨기기 */
+.hero-subtitle.typing.done::after {
+  /* 안 보이게 */
+  content: "";
+/* 끝 */
+}
+
+/* 타이핑하는 동안 줄 높이 유지 (빈 글자일 때 화면이 덜컹거리지 않게) */
+.hero-subtitle {
+  /* 최소 높이 */
+  min-height: 1.6em;
+/* 끝 */
+}
+
+/* blink 움직임: 반은 보이고 반은 안 보이기 */
+@keyframes blink {
+  /* 절반 지점에서 투명 */
+  50% {
+    /* 안 보이게 */
+    opacity: 0;
+  /* 50% 끝 */
+  }
+/* keyframes 끝 */
+}
+
 /* Hero 버튼 묶음 */
 .hero-buttons {
   /* 나란히 */

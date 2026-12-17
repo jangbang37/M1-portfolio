@@ -334,7 +334,43 @@ filterButtons.addEventListener('click', (event) => {
 // 페이지가 열리면 바로 GitHub 저장소를 가져와
 fetchRepos();
 
-// ===== 9. 문의 폼 검사 (상태 → 렌더링 흐름 ③) =====
+// ===== 9. 타이핑 효과 (보너스) =====
+// 한 줄 소개 글자를 찾아
+const typingEl = document.querySelector('#typing-text');
+// HTML에 적어 둔 원래 문장을 기억해 둬
+const typingMessage = typingEl.textContent;
+// 한 글자 치는 데 걸리는 시간 (밀리초, 1000 = 1초)
+const TYPING_SPEED = 80;
+// 지금까지 몇 글자 쳤는지 세는 숫자 (상태)
+let typedCount = 0;
+
+// 한 글자씩 화면에 쓰는 함수
+const typeNextLetter = () => {
+  // 상태 바꾸기: 한 글자 더
+  typedCount += 1;
+  // 화면 다시 그리기: 앞에서부터 typedCount 글자만 보여 줘 (slice = 잘라 오기)
+  typingEl.textContent = typingMessage.slice(0, typedCount);
+  // 아직 다 안 쳤으면 잠깐 뒤에 다음 글자 (setTimeout = 타이머)
+  if (typedCount < typingMessage.length) setTimeout(typeNextLetter, TYPING_SPEED);
+  // 다 쳤으면 깜빡이는 커서를 멈춰
+  else typingEl.classList.add('done');
+// typeNextLetter 끝
+};
+
+// 움직임 줄이기를 켠 사람에게는 타이핑 효과 없이 바로 보여 줘
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 움직임이 괜찮은 사람이면
+if (!reduceMotion) {
+  // 글자를 먼저 비우고
+  typingEl.textContent = '';
+  // 커서 보이게 typing 클래스 붙이고
+  typingEl.classList.add('typing');
+  // 0.5초 뒤 타이핑 시작
+  setTimeout(typeNextLetter, 500);
+// if 끝
+}
+
+// ===== 10. 문의 폼 검사 (상태 → 렌더링 흐름 ③) =====
 // 이메일 모양 검사 규칙 (정규식: 글자@글자.글자 모양인지)
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
